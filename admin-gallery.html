@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <script>(function () {try {var t = localStorage.getItem('oscarTheme') || 'light'; document.documentElement.setAttribute('data-theme', t);} catch (e) { } })();</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.0/css/all.min.css"
+        integrity="sha512-ApSLB1Pd3/bZN8fWB/RG9YhN/7bd9Hkf3AGaE2mPfebjrxagjuBtx2GcgdqIlJkUzwylBo61r9Xa9NmgBI0swA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=BJCree:wght@400;500;600;700&family=Ceviche+One&family=Stack+Sans+Notch:wght@200..700&display=swap"
+        rel="stylesheet">
+    <link rel="shortcut icon" href="https://i.pinimg.com/control1/736x/c1/4e/4d/c14e4dcc862bf0394ce70ea209f60db2.jpg"
+        <link rel="stylesheet" href="style.css">
+    <title>Admin - Gallery | Oscar Oasis</title>
+</head>
+
+<body>
+    <!-- ADMIN HEADER -->
+    <header class="admin-navbar">
+        <div class="logo">
+            <a href="admin-blog.html">Oscar<span>Oasis</span> Admin</a>
+        </div>
+        <nav class="admin-nav-links" id="navLinks">
+            <button class="close-menu" id="closeMenu" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
+            <a href="admin-blog.html"><i class="fa-solid fa-pen-nib"></i> Blog Posts</a>
+            <a href="admin-contact.html"><i class="fa-solid fa-envelope"></i> Contact Messages</a>
+            <a href="admin-gallery.html" class="active"><i class="fa-solid fa-images"></i> Gallery</a>
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode"><i
+                    class="fa-solid fa-moon"></i></button>
+            <a href="index.html" class="back-site"><i class="fa-solid fa-house"></i> Back to Site</a>
+        </nav>
+        <button class="hamburger" id="hamburgerBtn" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+    </header>
+    <div class="nav-overlay" id="navOverlay"></div>
+
+    <main class="admin-main">
+        <div class="admin-page-title">
+            <h1>Manage Gallery</h1>
+            <p>Add new photos to the gallery, or remove old ones.</p>
+        </div>
+
+        <div class="admin-note">
+            <i class="fa-solid fa-circle-info"></i>
+            Images added here are saved in this browser's storage and will automatically appear on the
+            <strong>Gallery</strong> page when viewed on this same browser/device. Since this is a static
+            website with no server database, other visitors on other devices won't see them — a real
+            backend would be needed for that.
+        </div>
+
+        <div class="admin-layout">
+            <div class="admin-panel">
+                <h2>Add New Image</h2>
+                <form class="admin-form" id="galleryForm">
+                    <div class="form-group">
+                        <label for="galleryUrl">Image URL</label>
+                        <input type="url" id="galleryUrl" placeholder="https://..." required>
+                    </div>
+                    <div class="form-group">
+                        <label for="galleryCaption">Caption</label>
+                        <input type="text" id="galleryCaption" placeholder="e.g. Desert Adventure" required>
+                    </div>
+                    <button type="submit" class="admin-submit-btn"><i class="fa-solid fa-plus"></i> Add Image</button>
+                </form>
+            </div>
+
+            <div class="admin-panel">
+                <h2>Existing Images</h2>
+                <div class="admin-list" id="galleryList"></div>
+            </div>
+        </div>
+
+        <div class="admin-links-section">
+            <h2>Jump to Other Admin Sections</h2>
+            <div class="admin-links-grid">
+                <a href="admin-blog.html" class="admin-link-card">
+                    <span class="admin-link-icon"><i class="fa-solid fa-pen-nib"></i></span>
+                    <div>
+                        <h3>Blog Posts</h3>
+                        <p>Add or remove posts shown on the Blog page.</p>
+                    </div>
+                </a>
+                <a href="admin-contact.html" class="admin-link-card">
+                    <span class="admin-link-icon"><i class="fa-solid fa-envelope"></i></span>
+                    <div>
+                        <h3>Contact Messages</h3>
+                        <p>View messages submitted through the site's contact form.</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="admin-footer">
+        <p>© 2026 Oscar Oasis Admin Panel</p>
+    </footer>
+
+    <script src="theme.js"></script>
+    <script src="script.js"></script>
+    <script src="admin.js"></script>
+    <script>document.addEventListener('DOMContentLoaded', initAdminGalleryPage);</script>
+</body>
+
+</html>
